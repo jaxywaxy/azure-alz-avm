@@ -1,0 +1,37 @@
+name: Landing Zone Test (Stack)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-test:
+    runs-on: ubuntu-latest
+    environment: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login (OIDC - test)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_TEST }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Bicep
+        run: az bicep install
+
+      - name: Deploy Test Landing Zone Stack
+        run: |
+          az stack sub create \
+            --name lz-test-stack \
+            --resource-group rg-stacks \
+            --location australiaeast \
+            --template-file infra/landingzones/test.bicep \
+            --parameters @infra/landingzones/test.bicepparam \
+            --deny-settings-mode none \
+            --action-on-unmanage deleteResources
