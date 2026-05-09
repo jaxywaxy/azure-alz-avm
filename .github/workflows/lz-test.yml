@@ -34,6 +34,6 @@ jobs:
             --name lz-test-stack \
             --location australiaeast \
             --template-file infra/landingzones/test.bicep \
-            --parameters @infra/landingzones/test.bicepparam \
+            --parameters @infra/landingzones/test.parameters.json \
             --deny-settings-mode none \
             --action-on-unmanage deleteResources
