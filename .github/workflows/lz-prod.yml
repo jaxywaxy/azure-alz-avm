@@ -1,0 +1,38 @@
+name: Landing Zone Prod (Stack)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-prod:
+    runs-on: ubuntu-latest
+    environment: prod
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login (OIDC - prod)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_PROD }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Bicep
+        run: az bicep install
+
+      - name: Deploy Prod Landing Zone Stack
+        run: |
+          az stack sub create \
+            --name lz-prod-stack \
+            --resource-group rg-stacks \
+            --location australiaeast \
+            --template-file infra/landingzones/prod.bicep \
+            --parameters @infra/landingzones/prod.bicepparam \
+            --deny-settings-mode none \
+            --action-on-unmanage deleteResources
+
