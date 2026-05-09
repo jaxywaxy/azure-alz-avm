@@ -1,0 +1,38 @@
+name: ALZ Bootstrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_BOOTSTRAP }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Bicep
+        run: az bicep install
+
+      - name: Make bootstrap script executable
+        run: chmod +x ./Scripts/bootstrap.sh
+
+      - name: Run bootstrap script
+        run: ./Scripts/bootstrap.sh
+
+      - name: Upload bootstrap logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootstrap-logs
+          path: bootstrap-logs-*
