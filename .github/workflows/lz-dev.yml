@@ -34,7 +34,7 @@ jobs:
             --name lz-dev-stack \
             --location australiaeast \
             --template-file infra/landingzones/dev.bicep \
-            --parameters @infra/landingzones/dev.bicepparam \
+            --parameters @infra/landingzones/dev.parameters.json \
             --deny-settings-mode none \
             --action-on-unmanage deleteResources
 
