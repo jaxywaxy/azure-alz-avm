@@ -2,7 +2,7 @@ name: Landing Zone Dev (Stack)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ dev  ]
     paths:
       - 'infra/landingzones/**'
 

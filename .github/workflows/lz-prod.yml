@@ -1,7 +1,10 @@
 name: Landing Zone Prod (Stack)
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'infra/landingzones/**'
 
 permissions:
   id-token: write
