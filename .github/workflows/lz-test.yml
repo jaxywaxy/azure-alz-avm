@@ -29,9 +29,9 @@ jobs:
         run: |
           az stack sub create \
             --name lz-test-stack \
-            --resource-group rg-stacks \
             --location australiaeast \
             --template-file infra/landingzones/test.bicep \
             --parameters @infra/landingzones/test.bicepparam \
             --deny-settings-mode none \
             --action-on-unmanage deleteResources
+

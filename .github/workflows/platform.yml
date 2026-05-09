@@ -31,7 +31,6 @@ jobs:
         run: |
           az stack sub create \
             --name platform-stack \
-            --resource-group rg-stacks \
             --location australiaeast \
             --template-file infra/platform/main.bicep \
             --deny-settings-mode none \
