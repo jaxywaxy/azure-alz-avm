@@ -3,7 +3,7 @@ set -e
 
 # -----------------------------------------
 # Azure ALZ + Landing Zone CI/CD Bootstrap
-# Validates Bicep + Logs What-If + Deploys
+# Correct WHAT-IF + Logging + Bicep Validation
 # -----------------------------------------
 
 SUBSCRIPTION_ID="<YOUR-SUBSCRIPTION-ID>"
@@ -33,7 +33,7 @@ validate_bicep() {
 }
 
 # -----------------------------------------
-# Function: Run What-If
+# Function: Run WHAT-IF (ARM Deployment)
 # -----------------------------------------
 run_whatif() {
   local name=$1
@@ -42,18 +42,16 @@ run_whatif() {
 
   echo ""
   echo "========================================"
-  echo "🔮 WHAT-IF: $name"
+  echo "🔮 WHAT-IF (ARM Deployment): $name"
   echo "========================================"
 
   if [ -z "$params" ]; then
-    az stack sub what-if \
-      --name "$name" \
+    az deployment sub what-if \
       --location "$LOCATION" \
       --template-file "$template" \
       > "$LOG_DIR/whatif-$name.log" 2>&1
   else
-    az stack sub what-if \
-      --name "$name" \
+    az deployment sub what-if \
       --location "$LOCATION" \
       --template-file "$template" \
       --parameters @"$params" \
@@ -69,7 +67,7 @@ deploy_stack() {
   local template=$2
   local params=$3
 
-  echo "🚀 Deploying: $name"
+  echo "🚀 Deploying Deployment Stack: $name"
 
   if [ -z "$params" ]; then
     az stack sub create \

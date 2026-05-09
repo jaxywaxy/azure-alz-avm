@@ -26,10 +26,10 @@ jobs:
         run: az bicep install
 
       - name: Make bootstrap script executable
-        run: chmod +x ./Scripts/bootstrap.sh
+        run: chmod +x ./bootstrap.sh
 
       - name: Run bootstrap script
-        run: ./Scripts/bootstrap.sh
+        run: ./bootstrap.sh
 
       - name: Upload bootstrap logs
         uses: actions/upload-artifact@v4
