@@ -20,9 +20,12 @@ resource mgLandingZones 'Microsoft.Management/managementGroups@2021-04-01' = {
   }
 }
 
+param subscriptionId string
+
 resource subMove 'Microsoft.Management/managementGroups/subscriptions@2021-04-01' = {
-  name: '${mgLandingZonesName}/${subscription().subscriptionId}'
+  parent: mgLandingZones
+  name: subscriptionId
   properties: {
-    displayName: subscription().displayName
+    displayName: subscriptionId
   }
 }

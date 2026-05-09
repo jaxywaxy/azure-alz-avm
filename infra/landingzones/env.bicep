@@ -25,64 +25,52 @@ module storage 'br/public:avm/res/storage/storage-account:0.32.0' = {
   params: {
     name: 'st${environment}${uniqueString(rgName)}'
     location: location
-    resourceGroupName: rgName
   }
 }
 
-// Spoke VNet (published AVM module)
-module spokeVnet 'br/public:avm/res/network/virtual-network:0.9.0' = {
+// Define the networking logic in variables first
+var vnetAddressPrefix = environment == 'dev' ? '10.1.0.0/16' : (environment == 'test' ? '10.2.0.0/16' : '10.3.0.0/16')
+var defaultSubnetPrefix = environment == 'dev' ? '10.1.1.0/24' : (environment == 'test' ? '10.2.1.0/24' : '10.3.1.0/24')
+
+module spokeVnet 'br/public:avm/res/network/virtual-network:0.5.1' = {
   name: 'vnet-${environment}'
   scope: resourceGroup(rgName)
   params: {
     name: 'vnet-${environment}'
     location: location
-    resourceGroupName: rgName
     addressPrefixes: [
-      environment == 'dev'  ? '10.1.0.0/16' :
-      environment == 'test' ? '10.2.0.0/16' :
-                              '10.3.0.0/16'
+      vnetAddressPrefix
     ]
     subnets: [
       {
         name: 'default'
-        addressPrefix: environment == 'dev'  ? '10.1.1.0/24' :
-                        environment == 'test' ? '10.2.1.0/24' :
-                                                '10.3.1.0/24'
+        addressPrefix: defaultSubnetPrefix
       }
     ]
   }
 }
 
-// Spoke → Hub peering
+// 2. Peering: Spoke to Hub
 module vnetPeeringToHub 'br/public:avm/res/network/virtual-network/virtual-network-peering:0.1.0' = {
   name: 'peer-${environment}-to-hub'
   scope: resourceGroup(rgName)
   params: {
-    name: 'peer-${environment}-to-hub'
-    resourceGroupName: rgName
-    localVnetName: 'vnet-${environment}'
-    remoteVirtualNetworkResourceId: subscriptionResourceId(
-      'Microsoft.Network/virtualNetworks',
-      'rg-connectivity',
-      'vnet-hub'
-    )
+    // AVM requires the NAME of the local VNet, not the ID
+    localVnetName: spokeVnet.outputs.name 
+    remoteVirtualNetworkResourceId: subscriptionResourceId('Microsoft.Network/virtualNetworks', 'rg-connectivity', 'vnet-hub')
     allowForwardedTraffic: true
     allowGatewayTransit: false
   }
 }
 
-// Hub → Spoke peering
+// 3. Peering: Hub to Spoke
 module vnetPeeringFromHub 'br/public:avm/res/network/virtual-network/virtual-network-peering:0.1.0' = {
   name: 'peer-hub-to-${environment}'
-  scope: resourceGroup('rg-connectivity')
+  // Note: This must be scoped to the Hub's Resource Group
+  scope: resourceGroup('rg-connectivity') 
   params: {
-    name: 'peer-hub-to-${environment}'
     localVnetName: 'vnet-hub'
-    remoteVirtualNetworkResourceId: subscriptionResourceId(
-      'Microsoft.Network/virtualNetworks',
-      rgName,
-      'vnet-${environment}'
-    )
+    remoteVirtualNetworkResourceId: spokeVnet.outputs.resourceId
     allowForwardedTraffic: true
     useRemoteGateways: false
   }
