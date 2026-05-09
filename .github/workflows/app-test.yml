@@ -1,0 +1,37 @@
+name: Landing Zone Dev
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'infra/landingzones/**'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    environment: dev
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login (OIDC - dev)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID_DEV }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Bicep
+        run: az bicep install
+
+      - name: Deploy Dev Landing Zone
+        run: |
+          az deployment sub create \
+            --name dev-$(date +%s) \
+            --location australiaeast \
+            --template-file infra/landingzones/dev.bicep \
+            --parameters @infra/landingzones/dev.bicepparam
