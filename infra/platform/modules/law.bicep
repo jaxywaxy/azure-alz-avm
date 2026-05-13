@@ -1,9 +1,11 @@
 targetScope = 'resourceGroup'
 
 @description('Name of the Log Analytics workspace')
+@minLength(1)
 param name string
 
 @description('Location of the workspace')
+@minLength(1)
 param location string
 
 resource law 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
