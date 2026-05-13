@@ -1,9 +1,11 @@
 targetScope = 'managementGroup'
 
 @description('Environment tag name')
+@minLength(1)
 param tagName string = 'env'
 
 @description('Environment tag value')
+@minLength(1)
 param tagValue string = 'platform'
 
 // Built-in policy: Enforce tag

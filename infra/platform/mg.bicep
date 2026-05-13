@@ -1,6 +1,7 @@
 targetScope = 'tenant'
 
 @description('Root management group prefix')
+@minLength(1)
 param prefix string = 'mg'
 
 var mgPlatformName     = '${prefix}-platform'
@@ -20,6 +21,8 @@ resource mgLandingZones 'Microsoft.Management/managementGroups@2021-04-01' = {
   }
 }
 
+@description('Subscription ID to place under the landing zones management group')
+@minLength(1)
 param subscriptionId string
 
 resource subMove 'Microsoft.Management/managementGroups/subscriptions@2021-04-01' = {
