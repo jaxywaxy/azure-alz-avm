@@ -1,15 +1,25 @@
 targetScope = 'subscription'
 
 @description('Environment name (dev/test/prod)')
+@allowed([
+  'dev'
+  'test'
+  'prod'
+])
 param environment string
 
-@description('Location')
+@description('Location for the landing zone')
+@minLength(1)
 param location string
 
-@description('Resource group name')
+@description('Resource group name for the landing zone')
+@minLength(1)
 param rgName string
 
-resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+@description('Deploy resource group if it does not exist')
+param deployResourceGroup bool = true
+
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = if (deployResourceGroup) {
   name: rgName
   location: location
   tags: {
