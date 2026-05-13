@@ -25,7 +25,8 @@ az account set --subscription "$SUBSCRIPTION_ID"
 # -----------------------------------------
 validate_bicep() {
   local file=$1
-  local name=$(basename "$file")
+  local name
+  name=$(basename "$file")
 
   echo "🔎 Validating Bicep: $file"
   az bicep build --file "$file" \
