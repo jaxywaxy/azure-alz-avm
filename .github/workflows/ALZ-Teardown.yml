@@ -26,7 +26,7 @@ jobs:
         run: az bicep install
 
       - name: Make teardown script executable
-        run: chmod +x ./teardown.sh
+        run: chmod +x ./Scripts/teardown.sh
 
       - name: Run teardown script
         run: ./Scripts/teardown.sh
