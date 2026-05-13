@@ -16,7 +16,10 @@ param location string
 @minLength(1)
 param rgName string
 
-resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+@description('Deploy resource group if it does not exist')
+param deployResourceGroup bool = true
+
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = if (deployResourceGroup) {
   name: rgName
   location: location
   tags: {
