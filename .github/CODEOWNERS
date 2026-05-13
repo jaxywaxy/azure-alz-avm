@@ -1,0 +1,6 @@
+# Require approval from these owners for changes to main
+* @jaxywaxy
+infra/platform/* @jaxywaxy
+infra/landingzones/* @jaxywaxy
+.github/workflows/* @jaxywaxy
+
