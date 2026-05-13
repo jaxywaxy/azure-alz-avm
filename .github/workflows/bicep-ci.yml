@@ -43,8 +43,8 @@ jobs:
             bicep build "$f"
           done
 
-      - name: Optional: Run bicep what-if (requires login)
+      - name: Run bicep what-if (requires login)
         if: false
         run: |
           # This step is intentionally disabled by default. Enable and configure if CI has Azure credentials.
-          az deployment sub what-if --location australiaeast --template-file infra/platform/main.bicep
+          az deployment sub what-if --location australiaeast --template-file Scripts/main.bicep
