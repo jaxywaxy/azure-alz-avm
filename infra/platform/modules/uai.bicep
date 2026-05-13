@@ -1,10 +1,10 @@
 targetScope = 'resourceGroup'
 
-@description('Name of the user assigned identity')
+@description('Name of the Log Analytics workspace')
 @minLength(1)
 param name string
 
-@description('Location for the resource')
+@description('Location of the workspace')
 @minLength(1)
 param location string
 
