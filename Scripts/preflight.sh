@@ -36,10 +36,10 @@ REQUIRED_RPS=(
 )
 
 for rp in "${REQUIRED_RPS[@]}"; do
-  state=$(az provider show -n $rp --query registrationState -o tsv)
+  state=$(az provider show -n "$rp" --query registrationState -o tsv)
   if [[ "$state" != "Registered" ]]; then
     echo "⚠️  Registering $rp..."
-    az provider register -n $rp --wait
+    az provider register -n "$rp" --wait
   else
     echo "✔ $rp registered"
   fi
