@@ -1,16 +1,3 @@
-
----
-
-# 🧹 **teardown.sh — Safe Teardown of All Deployment Stacks**
-
-This script:
-
-- Removes Deployment Stacks in the correct order  
-- Does **not** delete resources unless you uncomment the destructive flags  
-- Validates that stacks exist before removing them  
-- Logs all actions  
-
-```bash
 #!/usr/bin/env bash
 set -e
 
@@ -24,7 +11,6 @@ set -e
 
 echo "🧹 Starting ALZ Teardown (Safe Mode)..."
 
-LOCATION="australiaeast"
 TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
 LOG_DIR="teardown-logs-$TIMESTAMP"
 
