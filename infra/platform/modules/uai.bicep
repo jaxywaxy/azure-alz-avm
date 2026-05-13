@@ -1,22 +1,18 @@
 targetScope = 'resourceGroup'
 
-@description('Name of the Log Analytics workspace')
+@description('Name of the user assigned identity')
 @minLength(1)
 param name string
 
-@description('Location of the workspace')
+@description('Location for the resource')
 @minLength(1)
 param location string
 
-resource law 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource uai 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
   name: name
   location: location
-  properties: {
-    sku: {
-      name: 'PerGB2018'
-    }
-    retentionInDays: 30
-  }
 }
 
-output id string = law.id
+output id string = uai.id
+output clientId string = uai.properties.clientId
+output principalId string = uai.properties.principalId
