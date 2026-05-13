@@ -29,7 +29,7 @@ jobs:
         run: chmod +x ./bootstrap.sh
 
       - name: Run bootstrap script
-        run: ./bootstrap.sh
+        run: ./Scripts/bootstrap.sh
 
       - name: Upload bootstrap logs
         uses: actions/upload-artifact@v4
