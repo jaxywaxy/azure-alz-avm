@@ -1,12 +1,15 @@
 targetScope = 'subscription'
 
 @description('Location for platform resources')
+@minLength(1)
 param location string = 'australiaeast'
 
 @description('Prefix for platform resource groups')
+@minLength(1)
 param prefix string = 'rg'
 
 @description('Root management group prefix')
+@minLength(1)
 param mgPrefix string = 'mg'
 
 var rgIdentityName     = '${prefix}-identity'
