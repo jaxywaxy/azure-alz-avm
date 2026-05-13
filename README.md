@@ -2,6 +2,7 @@
 
 [![Dev Landing Zone](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-dev.yml/badge.svg)](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-dev.yml)
 [![Test Landing Zone](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-test.yml/badge.svg)](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-test.yml)
+[![Prod Landing Zone](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-prod.yml/badge.svg)](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/lz-prod.yml)
 [![Platform / Prod](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/platform.yml/badge.svg)](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/platform.yml)
 [![Promotion Pipeline](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/promotion.yml/badge.svg)](https://github.com/jaxywaxy/azure-alz-avm/actions/workflows/promotion.yml)
 
