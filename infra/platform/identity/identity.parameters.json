@@ -4,6 +4,7 @@
   "parameters": {
     "location": { "value": "australiaeast" },
     "rgName": { "value": "rg-identity" },
+    "connectivityRgName": { "value": "rg-connectivity" },
     "domainName": { "value": "corp.local" },
     "vmSize": { "value": "Standard_B2s" },
     "hubVnetName": { "value": "vnet-hub" },
