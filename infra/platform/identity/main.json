@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.43.8.12551",
-      "templateHash": "12763279110492230893"
+      "templateHash": "10483008815026755876"
     }
   },
   "parameters": {
@@ -147,7 +147,7 @@
                 "ipConfigurations": [
                   {
                     "name": "ipconfig1",
-                    "subnetResourceId": "[resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks/subnets', parameters('hubVnetName'), 'snet-identity')]",
+                    "subnetResourceId": "[format('/subscriptions/{0}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/{1}/subnets/snet-identity', subscription().subscriptionId, parameters('hubVnetName'))]",
                     "privateIPAllocationMethod": "Static",
                     "privateIPAddress": "10.0.3.4"
                   }
@@ -5772,7 +5772,7 @@
           "virtualNetworkLinks": {
             "value": [
               {
-                "virtualNetworkResourceId": "[resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks', parameters('hubVnetName'))]",
+                "virtualNetworkResourceId": "[format('/subscriptions/{0}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/{1}', subscription().subscriptionId, parameters('hubVnetName'))]",
                 "registrationEnabled": false,
                 "name": "link-to-hub"
               }
