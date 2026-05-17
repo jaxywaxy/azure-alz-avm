@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.43.8.12551",
-      "templateHash": "548916483973080007"
+      "templateHash": "13073089052658776052"
     }
   },
   "parameters": {
@@ -130,19 +130,6 @@
                 "storageAccountType": "Premium_LRS"
               }
             }
-          },
-          "dataDisks": {
-            "value": [
-              {
-                "diskSizeGB": 32,
-                "lun": 0,
-                "caching": "None",
-                "createOption": "Empty",
-                "managedDisk": {
-                  "storageAccountType": "Premium_LRS"
-                }
-              }
-            ]
           },
           "nicConfigurations": {
             "value": [
