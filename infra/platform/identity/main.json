@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.43.8.12551",
-      "templateHash": "10483008815026755876"
+      "templateHash": "14022932616278042613"
     }
   },
   "parameters": {
@@ -61,6 +61,13 @@
       "defaultValue": "vnet-hub",
       "metadata": {
         "description": "Hub VNet name in rg-connectivity for DNS private zone linking"
+      }
+    },
+    "connectivityRgName": {
+      "type": "string",
+      "defaultValue": "rg-connectivity",
+      "metadata": {
+        "description": "Resource group name for connectivity resources"
       }
     }
   },
@@ -141,13 +148,10 @@
               {
                 "nicSuffix": "-nic-01",
                 "deleteOption": "Delete",
-                "zones": [
-                  "1"
-                ],
                 "ipConfigurations": [
                   {
                     "name": "ipconfig1",
-                    "subnetResourceId": "[format('/subscriptions/{0}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/{1}/subnets/snet-identity', subscription().subscriptionId, parameters('hubVnetName'))]",
+                    "subnetResourceId": "[format('/subscriptions/{0}/resourceGroups/{1}/providers/Microsoft.Network/virtualNetworks/{2}/subnets/snet-identity', subscription().subscriptionId, parameters('connectivityRgName'), parameters('hubVnetName'))]",
                     "privateIPAllocationMethod": "Static",
                     "privateIPAddress": "10.0.3.4"
                   }
@@ -5772,7 +5776,7 @@
           "virtualNetworkLinks": {
             "value": [
               {
-                "virtualNetworkResourceId": "[format('/subscriptions/{0}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/{1}', subscription().subscriptionId, parameters('hubVnetName'))]",
+                "virtualNetworkResourceId": "[format('/subscriptions/{0}/resourceGroups/{1}/providers/Microsoft.Network/virtualNetworks/{2}', subscription().subscriptionId, parameters('connectivityRgName'), parameters('hubVnetName'))]",
                 "registrationEnabled": false,
                 "name": "link-to-hub"
               }
