@@ -42,6 +42,9 @@ resource rgSecurity 'Microsoft.Resources/resourceGroups@2021-04-01' = {
 module hubVnet 'br/public:avm/res/network/virtual-network:0.9.0' = {
   name: 'hub-vnet'
   scope: resourceGroup(rgConnectivityName)
+  dependsOn: [
+    rgConnectivity
+  ]
   params: {
     name: 'vnet-hub'
     location: location
@@ -67,6 +70,9 @@ module hubVnet 'br/public:avm/res/network/virtual-network:0.9.0' = {
 module law './modules/law.bicep' = {
   name: 'law-platform'
   scope: resourceGroup(rgManagementName)
+  dependsOn: [
+    rgManagement
+  ]
   params: {
     location: location
     name: 'law-platform'
@@ -79,6 +85,9 @@ module law './modules/law.bicep' = {
 module uai './modules/uai.bicep' = {
   name: 'uai-platform'
   scope: resourceGroup(rgIdentityName)
+  dependsOn: [
+    rgIdentity
+  ]
   params: {
     location: location
     name: 'uai-platform'
