@@ -1,7 +1,8 @@
 targetScope = 'resourceGroup'
 
 @description('Name of the Log Analytics workspace')
-@minLength(1)
+@minLength(4)
+@maxLength(63)
 param name string
 
 @description('Location of the workspace')

@@ -8,10 +8,6 @@ param location string = 'australiaeast'
 @minLength(1)
 param prefix string = 'rg'
 
-@description('Root management group prefix')
-@minLength(1)
-param mgPrefix string = 'mg'
-
 var rgIdentityName     = '${prefix}-identity'
 var rgConnectivityName = '${prefix}-connectivity'
 var rgManagementName   = '${prefix}-management'
