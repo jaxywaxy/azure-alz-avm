@@ -60,6 +60,10 @@ module hubVnet 'br/public:avm/res/network/virtual-network:0.9.0' = {
         name: 'AzureBastionSubnet'
         addressPrefix: '10.0.2.0/24'
       }
+      {
+        name: 'snet-identity'
+        addressPrefix: '10.0.3.0/24'
+      }
     ]
   }
 }
