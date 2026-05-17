@@ -6,10 +6,25 @@ on:
   workflow_dispatch: {}
 
 jobs:
+  check-credentials:
+    name: Check if credentials are configured
+    runs-on: ubuntu-latest
+    outputs:
+      has-credentials: ${{ steps.check.outputs.has-credentials }}
+    steps:
+      - id: check
+        run: |
+          if [ -z "${{ secrets.AZURE_CLIENT_ID_CI }}" ]; then
+            echo "has-credentials=false" >> $GITHUB_OUTPUT
+          else
+            echo "has-credentials=true" >> $GITHUB_OUTPUT
+          fi
+
   infra-what-if:
     name: Run Bicep what-if validations
     runs-on: ubuntu-latest
-    if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
+    needs: check-credentials
+    if: ${{ needs.check-credentials.outputs.has-credentials == 'true' }}
     env:
       AZURE_CLIENT_ID_CI: ${{ secrets.AZURE_CLIENT_ID_CI }}
     steps:
@@ -37,7 +52,18 @@ jobs:
 
       - name: Run platform what-if
         run: |
+          echo "Running what-if for platform stack..."
           az deployment sub what-if --location australiaeast --template-file infra/platform/main.bicep || true
+
+      - name: Run identity what-if
+        run: |
+          set -euo pipefail
+          tpl="infra/platform/identity/main.bicep"
+          params="infra/platform/identity/identity.parameters.json"
+          if [ -f "$tpl" ] && [ -f "$params" ]; then
+            echo "Running what-if for identity stack..."
+            az deployment sub what-if --location australiaeast --template-file "$tpl" --parameters "@$params" || true
+          fi
 
       - name: Run landing zone what-if (dev/test/prod)
         run: |
@@ -59,9 +85,8 @@ jobs:
   notify-skip:
     name: Skipped - credentials not configured
     runs-on: ubuntu-latest
-    if: ${{ secrets.AZURE_CLIENT_ID_CI == '' }}
-    env:
-      AZURE_CLIENT_ID_CI: ${{ secrets.AZURE_CLIENT_ID_CI }}
+    needs: check-credentials
+    if: ${{ needs.check-credentials.outputs.has-credentials == 'false' }}
     steps:
       - name: Print skip reason
         run: |
