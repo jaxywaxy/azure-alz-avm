@@ -31,14 +31,7 @@ resource mgLandingZones 'Microsoft.Management/managementGroups@2021-04-01' = if 
   }
 }
 
-@description('Subscription ID to place under the landing zones management group')
-@minLength(1)
-param subscriptionId string
-
-resource subMove 'Microsoft.Management/managementGroups/subscriptions@2021-04-01' = {
+resource subMove 'Microsoft.Management/managementGroups/subscriptions@2021-04-01' = if (deployManagementGroups && moveSubscription) {
   parent: mgLandingZones
   name: subscriptionId
-  properties: {
-    displayName: subscriptionId
-  }
 }
