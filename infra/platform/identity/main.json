@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.43.8.12551",
-      "templateHash": "11964580555661964630"
+      "templateHash": "5152677499962098193"
     }
   },
   "parameters": {
@@ -51,7 +51,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_B2s_v2",
+      "defaultValue": "Standard_D2s_v3",
       "metadata": {
         "description": "VM size for the domain controller"
       }
