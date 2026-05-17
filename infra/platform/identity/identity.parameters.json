@@ -6,7 +6,7 @@
     "rgName": { "value": "rg-identity" },
     "connectivityRgName": { "value": "rg-connectivity" },
     "domainName": { "value": "corp.local" },
-    "vmSize": { "value": "Standard_B2s" },
+    "vmSize": { "value": "Standard_B2s_v2" },
     "hubVnetName": { "value": "vnet-hub" },
     "adminUsername": { "value": "azureadmin" },
     "adminPassword": {
