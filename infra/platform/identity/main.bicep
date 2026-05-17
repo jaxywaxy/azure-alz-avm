@@ -1,0 +1,113 @@
+targetScope = 'subscription'
+
+@description('Location for identity resources')
+@minLength(1)
+param location string
+
+@description('Resource group name for identity resources')
+param rgName string = 'rg-identity'
+
+@description('Deploy resource group if it does not exist')
+param deployResourceGroup bool = true
+
+@description('Admin username for the domain controller VM')
+param adminUsername string
+
+@description('Admin password for the domain controller VM')
+@secure()
+param adminPassword string
+
+@description('Active Directory domain name')
+param domainName string = 'corp.local'
+
+@description('VM size for the domain controller')
+param vmSize string = 'Standard_B2s'
+
+@description('Hub VNet name in rg-connectivity for DNS private zone linking')
+param hubVnetName string = 'vnet-hub'
+
+// ── Resource Group ──────────────────────────────────────────────
+resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = if (deployResourceGroup) {
+  name: rgName
+  location: location
+  tags: {
+    role: 'identity'
+    managedBy: 'bicep'
+  }
+}
+
+// ── Domain Controller VM ─────────────────────────────────────────
+module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
+  name: 'vm-dc01'
+  scope: resourceGroup(rgName)
+  dependsOn: [ rg ]
+  params: {
+    name: 'vm-dc01'
+    location: location
+    zone: 1
+    adminUsername: adminUsername
+    adminPassword: adminPassword
+    vmSize: vmSize
+    osType: 'Windows'
+    imageReference: {
+      publisher: 'MicrosoftWindowsServer'
+      offer: 'WindowsServer'
+      sku: '2022-datacenter-g2'
+      version: 'latest'
+    }
+    osDisk: {
+      caching: 'ReadWrite'
+      managedDisk: {
+        storageAccountType: 'Premium_LRS'
+      }
+    }
+    dataDisks: [
+      {
+        diskSizeGB: 32
+        lun: 0
+        caching: 'None'
+        managedDisk: {
+          storageAccountType: 'Premium_LRS'
+        }
+      }
+    ]
+    nicConfigurations: [
+      {
+        nicSuffix: '-nic-01'
+        deleteOption: 'Delete'
+        zones: [
+          '1'
+        ]
+        ipConfigurations: [
+          {
+            name: 'ipconfig1'
+            subnetResourceId: resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, 'snet-identity')
+            privateIPAllocationMethod: 'Static'
+            privateIPAddress: '10.0.3.4'
+          }
+        ]
+      }
+    ]
+    tags: {
+      role: 'domain-controller'
+    }
+  }
+}
+
+// ── Private DNS Zone ─────────────────────────────────────────────
+module privateDnsZone 'br/public:avm/res/network/private-dns-zone:0.7.0' = {
+  name: 'dns-${replace(domainName, '.', '-')}'
+  scope: resourceGroup(rgName)
+  dependsOn: [ rg ]
+  params: {
+    name: domainName
+    location: 'global'
+    virtualNetworkLinks: [
+      {
+        virtualNetworkResourceId: resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks', hubVnetName)
+        registrationEnabled: false
+        name: 'link-to-hub'
+      }
+    ]
+  }
+}

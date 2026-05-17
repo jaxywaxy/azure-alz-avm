@@ -9,7 +9,7 @@ jobs:
   infra-what-if:
     name: Run Bicep what-if validations
     runs-on: ubuntu-latest
-    if: ${{ env.AZURE_CLIENT_ID_CI != '' }}
+    if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
     env:
       AZURE_CLIENT_ID_CI: ${{ secrets.AZURE_CLIENT_ID_CI }}
     steps:
@@ -59,7 +59,7 @@ jobs:
   notify-skip:
     name: Skipped - credentials not configured
     runs-on: ubuntu-latest
-    if: ${{ env.AZURE_CLIENT_ID_CI == '' }}
+    if: ${{ secrets.AZURE_CLIENT_ID_CI == '' }}
     env:
       AZURE_CLIENT_ID_CI: ${{ secrets.AZURE_CLIENT_ID_CI }}
     steps:

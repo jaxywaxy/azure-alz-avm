@@ -60,6 +60,10 @@ module hubVnet 'br/public:avm/res/network/virtual-network:0.9.0' = {
         name: 'AzureBastionSubnet'
         addressPrefix: '10.0.2.0/24'
       }
+      {
+        name: 'snet-identity'
+        addressPrefix: '10.0.3.0/24'
+      }
     ]
   }
 }
@@ -91,5 +95,20 @@ module uai './modules/uai.bicep' = {
   params: {
     location: location
     name: 'uai-platform'
+  }
+}
+
+//
+// Key Vault (native)
+//
+module keyVault './modules/keyvault.bicep' = {
+  name: 'kv-platform'
+  scope: resourceGroup(rgManagementName)
+  dependsOn: [
+    rgManagement
+  ]
+  params: {
+    location: location
+    name: 'kv-${uniqueString(subscription().id)}'
   }
 }
