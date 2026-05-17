@@ -64,17 +64,6 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
         storageAccountType: 'Premium_LRS'
       }
     }
-    dataDisks: [
-      {
-        diskSizeGB: 32
-        lun: 0
-        caching: 'None'
-        createOption: 'Empty'
-        managedDisk: {
-          storageAccountType: 'Premium_LRS'
-        }
-      }
-    ]
     nicConfigurations: [
       {
         nicSuffix: '-nic-01'
