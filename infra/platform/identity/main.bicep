@@ -47,7 +47,8 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
   params: {
     name: 'vm-dc01'
     location: location
-    zone: 1
+    zone: 0                          // 0 = no zone pinning
+    encryptionAtHost: false
     adminUsername: adminUsername
     adminPassword: adminPassword
     vmSize: vmSize
@@ -59,11 +60,22 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
       version: 'latest'
     }
     osDisk: {
+      diskSizeGB: 128                // required by this module version
       caching: 'ReadWrite'
       managedDisk: {
         storageAccountType: 'Premium_LRS'
       }
     }
+    dataDisks: [
+      {
+        diskSizeGB: 32
+        lun: 0
+        caching: 'None'
+        managedDisk: {
+          storageAccountType: 'Premium_LRS'
+        }
+      }
+    ]
     nicConfigurations: [
       {
         nicSuffix: '-nic-01'
