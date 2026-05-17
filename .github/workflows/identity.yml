@@ -28,6 +28,9 @@ jobs:
       - name: Install Bicep
         run: az bicep install
 
+      - name: Restore Bicep modules
+        run: az bicep restore --file infra/platform/identity/main.bicep --force
+        
       - name: Deploy identity stack
         run: |
           az deployment sub create \
