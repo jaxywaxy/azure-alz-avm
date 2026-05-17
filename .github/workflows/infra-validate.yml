@@ -1,5 +1,4 @@
 name: Infra Validations
-
 on:
   pull_request:
     paths:
@@ -10,7 +9,7 @@ jobs:
   infra-what-if:
     name: Run Bicep what-if validations
     runs-on: ubuntu-latest
-
+    if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,8 +26,7 @@ jobs:
       - name: Show Bicep version
         run: bicep --version
 
-      - name: Azure Login (OIDC) - conditional
-        if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
+      - name: Azure Login (OIDC)
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID_CI }}
@@ -36,12 +34,10 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Run platform what-if
-        if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
         run: |
           az deployment sub what-if --location australiaeast --template-file infra/platform/main.bicep || true
 
       - name: Run landing zone what-if (dev/test/prod)
-        if: ${{ secrets.AZURE_CLIENT_ID_CI != '' }}
         run: |
           set -euo pipefail
           for env in dev test prod; do
@@ -58,6 +54,12 @@ jobs:
             fi
           done
 
-      - name: Skip note when credentials missing
-        if: ${{ secrets.AZURE_CLIENT_ID_CI == '' }}
-        run: echo "Skipping Azure what-if validations because AZURE_CLIENT_ID_CI/AZURE_TENANT_ID/AZURE_SUBSCRIPTION_ID secrets are not set. Set them to enable live validations."
+  notify-skip:
+    name: Skipped - credentials not configured
+    runs-on: ubuntu-latest
+    if: ${{ secrets.AZURE_CLIENT_ID_CI == '' }}
+    steps:
+      - name: Print skip reason
+        run: |
+          echo "Skipping Azure what-if validations."
+          echo "Set AZURE_CLIENT_ID_CI, AZURE_TENANT_ID, and AZURE_SUBSCRIPTION_ID secrets to enable live validations."
