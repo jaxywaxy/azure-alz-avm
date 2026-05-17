@@ -11,7 +11,7 @@
     "adminPassword": {
       "reference": {
         "keyVault": {
-          "id": "/subscriptions/594e0bd0-2a8d-4419-b281-87869c20fd03/resourceGroups/rg-management/providers/Microsoft.KeyVault/vaults/kv-platform"
+          "id": "/subscriptions/594e0bd0-2a8d-4419-b281-87869c20fd03/resourceGroups/rg-management/providers/Microsoft.KeyVault/vaults/kv-4da54nh2wijyg"
         },
         "secretName": "dc-admin-password"
       }
