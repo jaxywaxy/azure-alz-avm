@@ -69,6 +69,7 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
         diskSizeGB: 32
         lun: 0
         caching: 'None'
+        createOption: 'Empty'
         managedDisk: {
           storageAccountType: 'Premium_LRS'
         }
