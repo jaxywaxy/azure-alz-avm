@@ -65,9 +65,8 @@ module vnetPeeringToHub 'br/public:avm/res/network/virtual-network/virtual-netwo
   name: 'peer-${environment}-to-hub'
   scope: resourceGroup(rgName)
   params: {
-    // AVM requires the NAME of the local VNet, not the ID
-    localVnetName: spokeVnet.outputs.name 
-    remoteVirtualNetworkResourceId: subscriptionResourceId('Microsoft.Network/virtualNetworks', 'rg-connectivity', 'vnet-hub')
+    localVnetName: spokeVnet.outputs.name
+    remoteVirtualNetworkResourceId: resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks', 'vnet-hub')
     allowForwardedTraffic: true
     allowGatewayTransit: false
   }
