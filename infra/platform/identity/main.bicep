@@ -81,7 +81,7 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
         ipConfigurations: [
           {
             name: 'ipconfig1'
-            subnetResourceId: resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, 'snet-identity')
+            subnetResourceId: '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/${hubVnetName}/subnets/snet-identity'
             privateIPAllocationMethod: 'Static'
             privateIPAddress: '10.0.3.4'
           }
@@ -104,7 +104,7 @@ module privateDnsZone 'br/public:avm/res/network/private-dns-zone:0.7.0' = {
     location: 'global'
     virtualNetworkLinks: [
       {
-        virtualNetworkResourceId: resourceId('rg-connectivity', 'Microsoft.Network/virtualNetworks', hubVnetName)
+        virtualNetworkResourceId: '/subscriptions/${subscription().subscriptionId}/resourceGroups/rg-connectivity/providers/Microsoft.Network/virtualNetworks/${hubVnetName}'
         registrationEnabled: false
         name: 'link-to-hub'
       }
