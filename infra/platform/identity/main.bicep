@@ -21,7 +21,7 @@ param adminPassword string
 param domainName string = 'corp.local'
 
 @description('VM size for the domain controller')
-param vmSize string = 'Standard_B2s_v2'
+param vmSize string = 'Standard_D2s_v3'
 
 @description('Hub VNet name in rg-connectivity for DNS private zone linking')
 param hubVnetName string = 'vnet-hub'
