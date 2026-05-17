@@ -93,3 +93,18 @@ module uai './modules/uai.bicep' = {
     name: 'uai-platform'
   }
 }
+
+//
+// Key Vault (native)
+//
+module keyVault './modules/keyvault.bicep' = {
+  name: 'kv-platform'
+  scope: resourceGroup(rgManagementName)
+  dependsOn: [
+    rgManagement
+  ]
+  params: {
+    location: location
+    name: 'kv-${uniqueString(subscription().id)}'
+  }
+}
