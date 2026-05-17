@@ -90,6 +90,29 @@ module dc01 'br/public:avm/res/compute/virtual-machine:0.10.1' = {
         ]
       }
     ]
+        // ── DSC Extension ── promotes VM to domain controller ────────
+    extensionDSCConfig: {
+      enabled: true
+      settings: {
+        wmfVersion: 'latest'
+        configuration: {
+          url: 'https://raw.githubusercontent.com/jaxywaxy/azure-alz-avm/main/infra/platform/identity/dsc/CreateADDS.ps1.zip'
+          script: 'CreateADDS.ps1'
+          function: 'CreateADDS'
+        }
+        configurationArguments: {
+          domainName: domainName
+        }
+      }
+      protectedSettings: {
+        configurationArguments: {
+          adminCreds: {
+            userName: adminUsername
+            password: adminPassword
+          }
+        }
+      }
+    }
     tags: {
       role: 'domain-controller'
     }
